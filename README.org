@@ -1,0 +1,6 @@
+* ms - a program for generating samples under the neutral model
+** Author of =ms=: Richard R. Hudson
+** Maintainer of repo: EvolBioInf, =mourato|haubold@evolbio.mpg.de=
+** Description
+We downloaded this code from [[https://home.uchicago.edu/rhudson1/source/mksamples.html][here]] to fix its compilation and add a
+=make= file.

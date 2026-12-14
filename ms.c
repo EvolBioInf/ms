@@ -123,16 +123,19 @@ double segfac ;
 int count, ntbs, nseeds ;
 struct params pars ;	
 
-    int
-main(int argc, char *argv[])
+/* Function declarations */
+void seedit( const char * ) ;
+void getpars( int argc, char *argv[], int *howmany )  ;
+int gensam( char **list, double *probss, double *ptmrca, double *pttot ) ;
+char **cmatrix(int, int);
+double ttime(struct node *ptree, int nsam);
+
+int main(int argc, char *argv[])
 {
 	int i, k, howmany, segsites , afreq;
-	char **list, **cmatrix(), **tbsparamstrs ;
-	FILE *pf, *fopen() ;
+	char **list, **tbsparamstrs ;
+	FILE *pf;
 	double probss, tmrca, ttot ;
-	void seedit( const char * ) ;
-	void getpars( int argc, char *argv[], int *howmany )  ;
-	int gensam( char **list, double *probss, double *ptmrca, double *pttot ) ;
 
 
 	ntbs = 0 ;   /* these next few lines are for reading in parameters from a file (for each sample) */
@@ -145,7 +148,11 @@ main(int argc, char *argv[])
 	
 	count=0;
 
-	if( ntbs > 0 )  for( k=0; k<ntbs; k++)  scanf(" %s", tbsparamstrs[k] );
+	if( ntbs > 0 )
+	  for( k=0; k<ntbs; k++) {
+	    int n = scanf(" %s", tbsparamstrs[k] );
+	    assert(n > 0 && "Failed scanning input");
+	  }
 	getpars( argc, argv, &howmany) ;   /* results are stored in global variable, pars */
 	
 	if( !pars.commandlineseedflag ) seedit( "s");
@@ -217,9 +224,9 @@ main(int argc, char *argv[])
 	int 
 gensam( char **list, double *pprobss, double *ptmrca, double *pttot ) 
 {
-	int nsegs, h, i, k, j, seg, ns, start, end, len, segsit ;
+	int nsegs, i, k, seg, ns, start, end, len, segsit ;
 	struct segl *seglst, *segtre_mig(struct c_params *p, int *nsegs ) ; /* used to be: [MAXSEG];  */
-	double nsinv,  tseg, tt, ttime(struct node *, int nsam), ttimemf(struct node *, int nsam, int mfreq) ;
+	double nsinv,  tseg, tt, ttimemf(struct node *, int nsam, int mfreq) ;
 	double *pk;
 	int *ss;
 	int segsitesin,nsites;
@@ -228,8 +235,6 @@ gensam( char **list, double *pprobss, double *ptmrca, double *pttot )
 	void prtree( struct node *ptree, int nsam);
 	void make_gametes(int nsam, int mfreq,  struct node *ptree, double tt, int newsites, int ns, char **list );
  	void ndes_setup( struct node *, int nsam );
-    struct node *ptree1, *ptree0 ;
-
 
 	nsites = pars.cp.nsites ;
 	nsinv = 1./nsites;
@@ -295,8 +300,7 @@ gensam( char **list, double *pprobss, double *ptmrca, double *pttot )
 		locate(segsit,start*nsinv, len*nsinv,posit+ns);   
 		ns += segsit;
 	  }
-    }
-   else if( segsitesin > 0 ) {
+    } else if( segsitesin > 0 ) {
 
         pk = (double *)malloc((unsigned)(nsegs*sizeof(double)));
         ss = (int *)malloc((unsigned)(nsegs*sizeof(int)));
@@ -370,9 +374,7 @@ biggerlist(int nsam,  char **list )
 
 
 /* allocates space for gametes (character strings) */
-	char **
-cmatrix(nsam,len)
-	int nsam, len;
+char **cmatrix(int nsam, int len)
 {
 	int i;
 	char **m;
@@ -800,7 +802,7 @@ exit(1);
 addtoelist( struct devent *pt, struct devent *elist ) 
 {
 	struct devent *plast, *pevent, *ptemp  ;
-
+	plast = NULL;
 	pevent = elist ;
 	while(  (pevent != NULL ) && ( pevent->time <= pt->time ) )  {
 		plast = pevent ;
@@ -858,10 +860,7 @@ make_gametes(int nsam, int mfreq, struct node *ptree, double tt, int newsites, i
 
 /***  ttime.c : Returns the total time in the tree, *ptree, with nsam tips. **/
 
-	double
-ttime( ptree, nsam)
-	struct node *ptree;
-	int nsam;
+double ttime(struct node *ptree, int nsam)
 {
 	double t;
 	int i;
@@ -876,10 +875,7 @@ ttime( ptree, nsam)
 }
 
 
-	double
-ttimemf( ptree, nsam, mfreq)
-	struct node *ptree;
-	int nsam, mfreq;
+double ttimemf(struct node *ptree, int nsam, int mfreq)
 {
 	double t;
 	int i;
@@ -892,12 +888,8 @@ ttimemf( ptree, nsam, mfreq)
 }
 
 
-	void
-prtree( ptree, nsam)
-	struct node *ptree;
-	int nsam;
+void prtree(struct node *ptree, int nsam)
 {
-	double t;
 	int i, *descl, *descr ;
 	void parens( struct node *ptree, int *descl, int *descr, int noden );
 
@@ -913,8 +905,7 @@ prtree( ptree, nsam)
 	free( descr ) ;
 }
 
-	void
-parens( struct node *ptree, int *descl, int *descr,  int noden)
+void parens( struct node *ptree, int *descl, int *descr,  int noden)
 {
 	double time ;
 
@@ -937,12 +928,7 @@ parens( struct node *ptree, int *descl, int *descr,  int noden)
 /***  pickb : returns a random branch from the tree. The probability of picking
               a particular branch is proportional to its duration. tt is total
 	      time in tree.   ****/
-
-	int
-pickb(nsam, ptree, tt)
-	int nsam;
-	struct node *ptree;
-	double tt;
+int pickb(int nsam, struct node *ptree, double tt)
 {
 	double x, y, ran1();
 	int i;
@@ -961,11 +947,7 @@ pickb(nsam, ptree, tt)
 	return( 2*nsam - 3  );  /* changed 4 Feb 2010 */
 }
 
-	int
-pickbmf(nsam, mfreq, ptree, tt )
-	int nsam, mfreq;
-	struct node *ptree;
-	double tt;
+int pickbmf(int nsam, int mfreq, struct node *ptree, double tt )
 {
 	double x, y, ran1();
 	int i, lastbranch = 0 ;
@@ -987,9 +969,7 @@ pickbmf(nsam, mfreq, ptree, tt )
 }
 
 /****  tdesn : returns 1 if tip is a descendant of node in *ptree, otherwise 0. **/
-
-	int
-tdesn(struct node *ptree, int tip, int node )
+int tdesn(struct node *ptree, int tip, int node )
 {
 	int k;
 
@@ -1000,9 +980,7 @@ tdesn(struct node *ptree, int tip, int node )
 
 
 /* pick2()  */
-
-	int
-pick2(int n, int *i, int *j)
+int pick2(int n, int *i, int *j)
 {
 	double ran1();
 
@@ -1013,9 +991,7 @@ pick2(int n, int *i, int *j)
 }
 
 /**** ordran.c  ***/
-
-	void
-ordran(int n,double pbuf[])
+void ordran(int n,double pbuf[])
 {
 	ranvec(n,pbuf);
 	order(n,pbuf);
@@ -1023,8 +999,7 @@ ordran(int n,double pbuf[])
 }
 
 
-	void
-mnmial(int n, int nclass, double p[], int rv[])
+void mnmial(int n, int nclass, double p[], int rv[])
 {
 	double ran1();
 	double x, s;
@@ -1041,8 +1016,7 @@ mnmial(int n, int nclass, double p[], int rv[])
 	return;
 }
 
-        void
-order(int n,double pbuf[])
+void order(int n,double pbuf[])
 {
         int gap, i, j;
         double temp;
@@ -1057,9 +1031,7 @@ order(int n,double pbuf[])
     return;
 }
 
-
-	void
-ranvec(int n,double pbuf[])
+void ranvec(int n,double pbuf[])
 {
 	int i;
 	double ran1();
@@ -1072,8 +1044,7 @@ ranvec(int n,double pbuf[])
 
 
 
-	int
-poisso(double u)
+int poisso(double u)
 {
 	double  cump, ru, ran1(), p, gasdev(double, double) ;
 	int i=1;
@@ -1094,11 +1065,8 @@ poisso(double u)
 	return(i);
 }
 
-
 /* a slight modification of crecipes version */
-
-double gasdev(m,v)
-	double m, v;
+double gasdev(double m, double v)
 {
 	static int iset=0;
 	static float gset;

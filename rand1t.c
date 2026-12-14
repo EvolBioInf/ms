@@ -16,10 +16,7 @@ ran1()
 
 	void seedit( char *flag )
 {
-	FILE *fopen(), *pfseed;
-	unsigned short seedv[3], seedv2[3],  *seed48(), *pseed, tempseed ;
-	int i;
-
+	unsigned short seedv[3], tempseed ;
 
 	if( flag[0] == 's' ){
         time_t      currtime = time(NULL);
@@ -37,8 +34,7 @@ ran1()
 	int
 commandlineseed( char **seeds)
 {
-	unsigned short seedv[3], *seed48();
-	int i ;
+	unsigned short seedv[3];
 
 	seedv[0] = atoi( seeds[0] );
 	seedv[1] = atoi( seeds[1] );

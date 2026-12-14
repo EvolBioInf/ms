@@ -18,7 +18,6 @@ ran1()
 
 	void seedit( const char *flag)
 {
-	FILE *fopen(), *pfseed;
 	unsigned int seed2, tempseed ;
 
   if( flag[0] == 's' ) {

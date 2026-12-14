@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <assert.h>
 
 	double
 ran1()
@@ -13,7 +14,7 @@ ran1()
 
 	void seedit( const char *flag)
 {
-	FILE *fopen(), *pfseed;
+	FILE *pfseed;
 	unsigned int seed2 ;
 
   if( flag[0] == 's' ) {
@@ -21,7 +22,8 @@ ran1()
         if( pfseed == NULL ) {
            seed2 = 59243; }
         else {
-          fscanf(pfseed," %d",&seed2);
+          int n = fscanf(pfseed," %d",&seed2);
+	  assert(n > 0 && "Failed to scan seed");
           fclose( pfseed);
           }
           srand( seed2) ;

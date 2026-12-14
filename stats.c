@@ -10,14 +10,15 @@ estimates of the  0.5, 0.5 and 0.95th quantile.
 #include <stdlib.h>
 #include <math.h>
 
-main( int argc, char *argv[])
+void order(int, double *) ;
+
+int main( int argc, char *argv[])
 {
 
 	double *vec, x, s, *percentiles ;
 	int  c, vecl = 1000 ;
 	int i, index ;
 	double p;
-	int order(int, double *) ;
 
 	percentiles = (double *)malloc( (unsigned)argc*sizeof(double) );
 	vec = (double *)malloc( (unsigned)vecl*sizeof( double) ) ;
@@ -53,11 +54,10 @@ main( int argc, char *argv[])
 	   else printf("\t%lf", p);
 	}
 	printf("\n");
+	return 0;
 }	
 
-
-       int
-order(int n, double *pbuf)
+void order(int n, double *pbuf)
 {
         int gap, i, j;
         double temp;

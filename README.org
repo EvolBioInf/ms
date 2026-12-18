@@ -1,13 +1,12 @@
 * ms - a program for generating samples under the neutral model
 ** Author: [[https://home.uchicago.edu/rhudson1/][Richard R. Hudson]]
 ** Maintenance
-This repo is maintained by [[https://github.com/evolbioinf/][EvolBioInf]]. To get in touch, please contact
-=mourato|haubold@evolbio.mpg.de=
+This repo is maintained by  =haubold@evolbio.mpg.de=.
 ** Description
-We downloaded this code from Dick Hudson's [[https://home.uchicago.edu/rhudson1/source/mksamples.html][original post]] to fix its
+I downloaded this code from Dick Hudson's [[https://home.uchicago.edu/rhudson1/source/mksamples.html][original post]] to fix its
 compilation and add a =make= file.
 ** Compilation
-On the Unix command line we can make the three programs =ms=,
+On the Unix command line you can make the three programs =ms=,
 =sample_stats=, and =stats=.
 #+begin_src bash 
   make
@@ -19,7 +18,7 @@ The program =ms= comes with four possible random number generators,
 - =rand2.c=
 - =rand2t.c=
 
-By default, we use =rand1t.c=, which is seeded internally rather than
+By default, I use =rand1t.c=, which is seeded internally rather than
 from the file =seedms=, as you might be used to from older versions of
 =ms=. If you prefer seeding from =seedms=, simply run
 #+begin_src bash 

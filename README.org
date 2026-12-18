@@ -20,9 +20,9 @@ The program =ms= comes with four possible random number generators,
 - =rand2t.c=
 
 By default, we use =rand1t.c=, which is seeded internally rather than
-from the file =seedms= as you might be used to from older versions of
+from the file =seedms=, as you might be used to from older versions of
 the program. If you prefer seeding from =seedms=, simply run
 #+begin_src bash 
   make with1
 #+end_src
-Similarly, you can use =with2= or =with2t=.
+Similarly, you can make =with2= or =with2t=.

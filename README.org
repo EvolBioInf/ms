@@ -1,7 +1,9 @@
-* ms - a program for generating samples under the neutral model
+* =ms= - a program for generating samples under the neutral model
+The program =ms= makes samples of haplotypes using coalescent
+simulations, as described in the accompanying [[https://doi.org/10.1093/bioinformatics/18.2.337][publication]].
 ** Author: [[https://home.uchicago.edu/rhudson1/][Richard R. Hudson]]
 ** Maintenance
-This repo is maintained by  =haubold@evolbio.mpg.de=.
+This repo is maintained by Bernhard Haubold, =haubold@evolbio.mpg.de=.
 ** Description
 I downloaded this code from Dick Hudson's [[https://home.uchicago.edu/rhudson1/source/mksamples.html][original post]] to fix its
 compilation and add a =make= file.

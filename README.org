@@ -1,0 +1,32 @@
+* =ms= - a program for generating samples under the neutral model
+The program =ms= makes samples of haplotypes using coalescent
+simulations, as described in the accompanying [[https://doi.org/10.1093/bioinformatics/18.2.337][publication]].
+** Author: [[https://home.uchicago.edu/rhudson1/][Richard R. Hudson]]
+** Branch: C89
+This branch compiles according to C89 without any changes to the
+sources.
+** Maintenance
+This repo is maintained by Bernhard Haubold, =haubold@evolbio.mpg.de=.
+** Description
+I downloaded this code from Dick Hudson's [[https://home.uchicago.edu/rhudson1/source/mksamples.html][original post]] to fix its
+compilation and add a =make= file.
+** Compilation
+On the Unix command line you can make the three programs =ms=,
+=sample_stats=, and =stats=.
+#+begin_src bash 
+  make
+#+end_src
+The program =ms= comes with four possible random number generators,
+
+- =rand1.c=
+- =rand1t.c=
+- =rand2.c=
+- =rand2t.c=
+
+By default, I use =rand1t.c=, which is seeded internally rather than
+from the file =seedms=, as you might be used to from older versions of
+=ms=. If you prefer seeding from =seedms=, simply run
+#+begin_src bash 
+  make with1
+#+end_src
+Similarly, you can make =with2= or =with2t=.

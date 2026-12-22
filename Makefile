@@ -14,5 +14,7 @@ with2: ms.c streec.c rand2.c
 	gcc $(flags) -o ms ms.c streec.c rand2.c -lm
 with2t: ms.c streec.c rand2t.c
 	gcc $(flags) -o ms ms.c streec.c rand2t.c -lm
+test: ms sample_stats stats
+	bash test.sh
 clean:
 	rm -f *~ *.o ms sample_stats stats

@@ -14,6 +14,13 @@ On the Unix command line you can make the three programs =ms=,
 #+begin_src bash 
   make
 #+end_src
+and test them
+#+begin_src bash 
+  make test
+#+end_src
+Testing is based on the script [[test.sh][test.sh]], which runs the example
+commands from the [[https://evolbio.files.academiccloud.de/s/76qe38wZgMAW5Pd][tutorial]].
+
 The program =ms= comes with four possible random number generators,
 
 - =rand1.c=

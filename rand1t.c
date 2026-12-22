@@ -24,7 +24,7 @@ ran1()
         tempseed = (unsigned short)currtime^pid;
 	  seedv[0] =  tempseed ;
             seedv[1] = 27011; seedv[2] = 59243; 
-          seed48( seedv );   
+          seed48( seedv );
 
        printf("\n%d %d %d\n", seedv[0], seedv[1], seedv[2] );    
 	}

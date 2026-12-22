@@ -4,50 +4,55 @@
 #include <stdlib.h>
 #include <assert.h>
 
-	double
-ran1()
+double
+ran1 ()
 {
-	int rand();
-	return( rand()/(RAND_MAX+1.0)  );
+  int rand ();
+  return (rand () / (RAND_MAX + 1.0));
 }
 
 
-	void seedit( const char *flag)
+void
+seedit (const char *flag)
 {
-	FILE *pfseed;
-	unsigned int seed2 ;
+  FILE *pfseed;
+  unsigned int seed2;
 
-  if( flag[0] == 's' ) {
-    pfseed = fopen("seedms","r");
-        if( pfseed == NULL ) {
-           seed2 = 59243; }
-        else {
-          int n = fscanf(pfseed," %d",&seed2);
-	  assert(n > 0 && "Failed to scan seed");
-          fclose( pfseed);
-          }
-          srand( seed2) ;
-
-        printf("\n%d\n", seed2 );    
+  if (flag[0] == 's')
+    {
+      pfseed = fopen ("seedms", "r");
+      if (pfseed == NULL)
+	{
+	  seed2 = 59243;
 	}
-   else {
-	pfseed = fopen("seedms","w");
-        fprintf(pfseed,"%d \n",rand());  
-
+      else
+	{
+	  int n = fscanf (pfseed, " %d", &seed2);
+	  assert (n > 0 && "Failed to scan seed");
+	  fclose (pfseed);
 	}
+      srand (seed2);
+
+      printf ("\n%d\n", seed2);
+    }
+  else
+    {
+      pfseed = fopen ("seedms", "w");
+      fprintf (pfseed, "%d \n", rand ());
+
+    }
 }
 
-	int
-commandlineseed( char **seeds)
+int
+commandlineseed (char **seeds)
 {
-	unsigned int seed2 ;
-    void srand(unsigned int seed);
-	
-	seed2 = atoi( seeds[0] );
+  unsigned int seed2;
+  void srand (unsigned int seed);
 
-	printf("\n%d\n", seed2 );    
+  seed2 = atoi (seeds[0]);
 
-	srand(seed2) ; 
-	return(1);
+  printf ("\n%d\n", seed2);
+
+  srand (seed2);
+  return (1);
 }
-

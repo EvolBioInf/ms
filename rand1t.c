@@ -6,42 +6,44 @@
 #include <time.h>
 #include <unistd.h>
 
-         double
-ran1()
+double
+ran1 ()
 {
-        double drand48();
-        return( drand48() );
-}               
-
-
-	void seedit( char *flag )
-{
-	unsigned short seedv[3], tempseed ;
-
-	if( flag[0] == 's' ){
-        time_t      currtime = time(NULL);
-        unsigned long pid = (unsigned long) getpid();
-        tempseed = (unsigned short)currtime^pid;
-	  seedv[0] =  tempseed ;
-            seedv[1] = 27011; seedv[2] = 59243; 
-          seed48( seedv );
-
-       printf("\n%d %d %d\n", seedv[0], seedv[1], seedv[2] );    
-	}
+  double drand48 ();
+  return (drand48 ());
 }
 
 
-	int
-commandlineseed( char **seeds)
+void
+seedit (char *flag)
 {
-	unsigned short seedv[3];
+  unsigned short seedv[3], tempseed;
 
-	seedv[0] = atoi( seeds[0] );
-	seedv[1] = atoi( seeds[1] );
-	seedv[2] = atoi( seeds[2] );
-	printf("\n%d %d %d\n", seedv[0], seedv[1], seedv[2] );    
+  if (flag[0] == 's')
+    {
+      time_t currtime = time (NULL);
+      unsigned long pid = (unsigned long) getpid ();
+      tempseed = (unsigned short) currtime ^ pid;
+      seedv[0] = tempseed;
+      seedv[1] = 27011;
+      seedv[2] = 59243;
+      seed48 (seedv);
 
-	seed48(seedv);
-	return(3);
+      printf ("\n%d %d %d\n", seedv[0], seedv[1], seedv[2]);
+    }
 }
 
+
+int
+commandlineseed (char **seeds)
+{
+  unsigned short seedv[3];
+
+  seedv[0] = atoi (seeds[0]);
+  seedv[1] = atoi (seeds[1]);
+  seedv[2] = atoi (seeds[2]);
+  printf ("\n%d %d %d\n", seedv[0], seedv[1], seedv[2]);
+
+  seed48 (seedv);
+  return (3);
+}

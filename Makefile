@@ -2,7 +2,7 @@ flags = -O3 -std=gnu23
 all: ms sample_stats stats
 ms: ms.c streec.c rand1t.c
 	gcc $(flags) -o ms ms.c streec.c rand1t.c -lm
-sample_stats: sample_stats.c
+sample_stats: sample_stats.c tajd.c
 	gcc $(flags) -o sample_stats sample_stats.c tajd.c -lm
 stats: stats.c
 	gcc $(flags) -o stats stats.c -lm

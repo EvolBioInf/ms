@@ -1,4 +1,10 @@
 *~
+*.aux
+*.dvi
+*.log
+*.out
+*.toc
+mslisting.pdf
 ms
 stats
 sample_stats

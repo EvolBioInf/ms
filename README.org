@@ -27,3 +27,12 @@ from the file =seedms=, as you might be used to from older versions of
   make with1
 #+end_src
 Similarly, you can make =with2= or =with2t=.
+** Compiling the original code
+To access the original code, check out the branch =original=.
+#+begin_src bash 
+  git checkout original
+#+end_src
+You can now make the programs.
+#+begin_src bash 
+  make
+#+end_src

@@ -1,4 +1,4 @@
-flags = -std=c89
+flags = -std=gnu90 -O3 -Wno-unused-result
 all: ms sample_stats stats
 ms: ms.c streec.c rand1t.c
 	gcc $(flags) -o ms ms.c streec.c rand1t.c -lm
